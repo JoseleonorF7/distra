@@ -1,0 +1,83 @@
+<div class="dijkstra-container">
+    <h2 class="titulo-principal">Algoritmo de Dijkstra - Ingreso de Datos</h2>
+  
+    <!-- Formulario para vértices -->
+    <div class="detail-panel">
+      <div class="detail-header">
+        <h5 class="titulo-tabla">Vértices</h5>
+      </div>
+      <div class="detail-content">
+        <form (ngSubmit)="addVertex(vertexInput.value)">
+          <input type="text" placeholder="Nombre del vértice" #vertexInput />
+          <button type="submit" class="custom-button">Agregar vértice</button>
+        </form>
+        <table class="table custom-table" *ngIf="vertices.length">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nombre</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let v of vertices; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ v }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  
+    <!-- Formulario para aristas -->
+    <div class="detail-panel">
+      <div class="detail-header">
+        <h5 class="titulo-tabla">Aristas</h5>
+      </div>
+      <div class="detail-content">
+        <form (ngSubmit)="addEdge(fromInput.value, toInput.value, +weightInput.value)">
+          <input type="text" placeholder="De" #fromInput />
+          <input type="text" placeholder="A" #toInput />
+          <input type="number" placeholder="Peso" #weightInput />
+          <button type="submit" class="custom-button">Agregar arista</button>
+        </form>
+        <table class="table custom-table" *ngIf="edges.length">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Desde</th>
+              <th>Hasta</th>
+              <th>Peso</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let edge of edges; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ edge.from }}</td>
+              <td>{{ edge.to }}</td>
+              <td>{{ edge.weight }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  
+    <!-- Configuración de cálculo -->
+    <div class="detail-panel">
+      <div class="detail-header">
+        <h5 class="titulo-tabla">Cálculo de Ruta Más Corta</h5>
+      </div>
+      <div class="detail-content">
+        <label for="from">Desde:</label>
+        <input id="from" [(ngModel)]="from" name="from" />
+  
+        <label for="to">Hasta:</label>
+        <input id="to" [(ngModel)]="to" name="to" />
+  
+        <button (click)="calculateShortestPath()" class="custom-button">Calcular</button>
+      </div>
+    </div>
+  
+    <!-- Grafo -->
+    <div id="graph" style="height: 500px; border: 1px solid #ccc; margin-top: 20px;"></div>
+  </div>
+  
